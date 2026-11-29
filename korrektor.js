@@ -202,36 +202,3 @@ function diff(){
 }
 upd();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw2.js').catch(()=>{});
-r.dataset.i];
-function openPop(mk){cur=mk;G().ov=mk.textContent;side='f';draw();$('#pop').hidden=false}
-function draw(){
-  const g=G();
-  $('#pt').textContent=CATS[g.c];$('#pnote').textContent=g.n;
-  $('#to').classList.toggle('on',side==='o');$('#tf').classList.toggle('on',side==='f');
-  $('#ed').value=side==='f'?g.fv:g.ov;
-  $('#df').style.setProperty('--c','var(--'+g.c+')');diff();
-}
-$('#to').onclick=()=>{side='o';draw()};
-$('#tf').onclick=()=>{side='f';draw()};
-$('#ed').oninput=()=>{G()[side==='f'?'fv':'ov']=$('#ed').value;clearTimeout(tm);tm=setTimeout(diff,DEBOUNCE)};
-$('#x').onclick=()=>{$('#pop').hidden=true};
-$('#pop').onclick=e=>{if(e.target.id==='pop')$('#pop').hidden=true};
-$('#ap').onclick=()=>{
-  const g=G();cur.replaceWith(document.createTextNode(side==='f'?g.fv:g.ov));
-  doc.normalize();$('#pop').hidden=true;upd();
-};
-const tok=s=>s.length<=60?[...s]:s.split(/(\s+)/).filter(Boolean);
-function diff(){
-  const g=G(),a=tok(g.ov),b=tok(g.fv),m=a.length,n=b.length;
-  const L=Array.from({length:m+1},()=>new Uint16Array(n+1));
-  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
-  let i=0,j=0,ha='',hb='';const w=x=>'<b>'+esc(x)+'<\/b>';
-  while(i<m&&j<n){
-    if(a[i]===b[j]){ha+=esc(a[i]);hb+=esc(b[j]);i++;j++}
-    else if(L[i+1][j]>=L[i][j+1])ha+=w(a[i++]);else hb+=w(b[j++]);
-  }
-  while(i<m)ha+=w(a[i++]);while(j<n)hb+=w(b[j++]);
-  $('#df').innerHTML=side==='f'?hb:ha;
-}
-upd();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
